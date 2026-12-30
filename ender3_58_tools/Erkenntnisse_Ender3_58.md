@@ -25,4 +25,41 @@ Betriebserfahrungen mit der Firmware aus Branch `ender3_58`, die nicht in der Co
 
 **Optional später**
 - `EXTRUDE_MINTEMP` in `Configuration.h` auf 180 senken (beim nächsten Firmware-Build)
-- Hotend-PID-Autotune: `M303 E0 S210 C8 U1`, danach `M500`
+- ~~Hotend-PID-Autotune~~ → erledigt am 30.12.2026, siehe unten
+
+## PID-Autotune Hotend und Bett (30.12.2026)
+
+**Neue Werte (per `M500` im EEPROM, mit `M503` geprüft)**
+
+| | vorher (seit 2021) | neu |
+|---|---|---|
+| Hotend `M301` | P51.51 I8.68 D76.41 | **P36.07 I4.51 D72.13** |
+| Bett `M304` | P70.41 I13.72 D240.81 | **P125.71 I23.81 D442.52** |
+
+**Messbedingungen**
+- Hotend: `M303 E0 S220 C8 U1`, Bauteillüfter 100 %, Düse leer, 10 mm über dem kalten Bett (220 °C = Mitte zwischen PLA und PETG)
+- Bett: `M303 E-1 S65 C8 U1`, Lüfter aus (65 °C = Mitte zwischen PLA und PETG)
+
+**Test (im Stand, ohne Extrusion)**
+
+| Ziel | Ergebnis nach dem Einschwingen |
+|---|---|
+| Düse 210 °C, Lüfter aus | 209,80–210,24 °C |
+| Düse 210 °C, Lüfter 0 → 100 % | kurzer Einbruch auf 209,49 °C, danach 209,83–210,21 °C |
+| Düse 235 °C, Lüfter 100 % | Überschwingen bis 237,4 °C, danach ca. ±0,2 bis 0,4 °C |
+| Bett 60 °C | 59,72–60,45 °C |
+
+**Offen / zu beachten**
+- Kein Probedruck gemacht: Verhalten unter Extrusion ist nicht geprüft
+- `M302 S180` im Cura-Start-G-Code bleibt nötig (`EXTRUDE_MINTEMP` ist weiter 210)
+- `Configuration.h` und `apply_ender3_58.py` enthalten noch die alten PID-Werte. Nach `M502` + `M500` oder einem EEPROM-Reset neu setzen:
+  ```
+  M301 P36.07 I4.51 D72.13
+  M304 P125.71 I23.81 D442.52
+  M500
+  ```
+
+**Beobachtung: Temperaturanzeige „klebt“ an festen Werten**
+- Unter ca. 60 °C bleiben Düse und Bett beim Abkühlen/Aufheizen zeitweise an denselben Werten stehen (z. B. 51,65 / 44,34 / 38,33 / 35,67 °C) und springen dann weiter
+- Beide Fühler zeigen dieselben Werte → vermutlich Messelektronik (ADC) des Boards, kein Wackelkontakt
+- Bei Drucktemperatur keine Auswirkung auf die Regelung erkennbar
