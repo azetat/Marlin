@@ -24,7 +24,7 @@ Betriebserfahrungen mit der Firmware aus Branch `ender3_58`, die nicht in der Co
 - Kein Neuflashen nötig; `M302` wird nicht im EEPROM gespeichert und gilt daher pro Druck
 
 **Optional später**
-- `EXTRUDE_MINTEMP` in `Configuration.h` auf 180 senken (beim nächsten Firmware-Build)
+- ~~`EXTRUDE_MINTEMP` in `Configuration.h` auf 180 senken~~ → am 30.12.2026 eingetragen, wirkt ab dem nächsten Firmware-Build
 - ~~Hotend-PID-Autotune~~ → erledigt am 30.12.2026, siehe unten
 
 ## PID-Autotune Hotend und Bett (30.12.2026)
@@ -51,8 +51,8 @@ Betriebserfahrungen mit der Firmware aus Branch `ender3_58`, die nicht in der Co
 
 **Offen / zu beachten**
 - Kein Probedruck gemacht: Verhalten unter Extrusion ist nicht geprüft
-- `M302 S180` im Cura-Start-G-Code bleibt nötig (`EXTRUDE_MINTEMP` ist weiter 210)
-- `Configuration.h` und `apply_ender3_58.py` enthalten noch die alten PID-Werte. Nach `M502` + `M500` oder einem EEPROM-Reset neu setzen:
+- `M302 S180` im Cura-Start-G-Code bleibt nötig, bis die nächste Firmware geflasht ist (die laufende hat `EXTRUDE_MINTEMP 210`)
+- `Configuration.h` und `apply_ender3_58.py` enthalten seit 30.12.2026 die neuen PID-Werte. Die **laufende** Firmware (Commit `610f943483`) hat aber noch die alten als Standard. Dort nach `M502` + `M500` oder einem EEPROM-Reset neu setzen:
   ```
   M301 P36.07 I4.51 D72.13
   M304 P125.71 I23.81 D442.52
@@ -63,3 +63,20 @@ Betriebserfahrungen mit der Firmware aus Branch `ender3_58`, die nicht in der Co
 - Unter ca. 60 °C bleiben Düse und Bett beim Abkühlen/Aufheizen zeitweise an denselben Werten stehen (z. B. 51,65 / 44,34 / 38,33 / 35,67 °C) und springen dann weiter
 - Beide Fühler zeigen dieselben Werte → vermutlich Messelektronik (ADC) des Boards, kein Wackelkontakt
 - Bei Drucktemperatur keine Auswirkung auf die Regelung erkennbar
+
+## Vorbereitet für die nächste Firmware (Stand 30.12.2026)
+
+Eingetragen in `Marlin/Configuration.h` und `apply_ender3_58.py`, **noch nicht gebaut und nicht geflasht**:
+
+| Option | laufende Firmware | nächste Firmware |
+|---|---|---|
+| `DEFAULT_KP / KI / KD` | 51.51 / 8.68 / 76.41 | 36.07 / 4.51 / 72.13 |
+| `DEFAULT_BED_KP / KI / KD` | 70.41 / 13.72 / 240.81 | 125.71 / 23.81 / 442.52 |
+| `EXTRUDE_MINTEMP` | 210 | 180 |
+
+**Ablauf beim nächsten Mal**
+1. Auf dem Mac im Ordner `~/Documents/PlatformIO/Ender3_58_Marlin.nosync` den Branch `ender3_58` aktualisieren (`git pull`)
+2. Bauen: `pio run -e STM32F103RC_btt`
+3. `M503` sichern, dann per SD-Karte flashen
+4. Prüfen: `M503` zeigt die neuen PID-Werte, `M302` (ohne Zusatz) meldet 180 °C als Mindesttemperatur
+5. **Erst danach** `M302 S180` aus dem Cura-Start-G-Code löschen (bei Rückkehr zur alten Firmware wieder eintragen)

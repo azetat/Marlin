@@ -13,10 +13,10 @@ Repo: github.com/azetat/Marlin, Branch `ender3_58` · Werkzeug: `ender3_58_tools
 | Info | CUSTOM_MACHINE_NAME | gleich | "Ender-3" | "Ender-3_58" |
 | Serial | SERIAL_PORT / SERIAL_PORT_2 / BAUDRATE | gleich | 2 / -1 / 115200 | 2 / -1 / 115200 (unverändert) |
 | Temperatur | BED_MAXTEMP | gleich | 125 | 90 |
-| Temperatur | DEFAULT_Kp / Ki / Kd | **DEFAULT_KP / KI / KD** | 21.73 / 1.54 / 76.55 | 51.51 / 8.68 / 76.41 |
+| Temperatur | DEFAULT_Kp / Ki / Kd | **DEFAULT_KP / KI / KD** | 21.73 / 1.54 / 76.55 | alt 51.51 / 8.68 / 76.41 → seit 30.12.2026 **36.07 / 4.51 / 72.13** (Autotune) |
 | Temperatur | PIDTEMPBED | gleich | aus | an |
-| Temperatur | DEFAULT_bedKp / Ki / Kd | **DEFAULT_BED_KP / KI / KD** | (Vorlage) | 70.41 / 13.72 / 240.81 |
-| Extruder | EXTRUDE_MINTEMP | gleich | 170 | 210 |
+| Temperatur | DEFAULT_bedKp / Ki / Kd | **DEFAULT_BED_KP / KI / KD** | (Vorlage) | alt 70.41 / 13.72 / 240.81 → seit 30.12.2026 **125.71 / 23.81 / 442.52** (Autotune) |
+| Extruder | EXTRUDE_MINTEMP | gleich | 170 | alt 210 → seit 30.12.2026 **180** (ersetzt `M302 S180` in Cura) |
 | Extruder | EXTRUDE_MAXLENGTH | gleich | 600 | 100 |
 | Endstops | ENDSTOP_INTERRUPTS_FEATURE | gleich | aus | an |
 | Mechanik | DEFAULT_AXIS_STEPS_PER_UNIT | gleich | { 80, 80, 400, 93 } | { 80, 80, 402, 131 } |

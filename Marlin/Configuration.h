@@ -689,9 +689,9 @@
     #define DEFAULT_KI_LIST {   1.54,   1.54 }
     #define DEFAULT_KD_LIST {  76.55,  76.55 }
   #else
-    #define DEFAULT_KP  51.51  // VB Ender-3_58
-    #define DEFAULT_KI   8.68  // VB Ender-3_58
-    #define DEFAULT_KD  76.41  // VB Ender-3_58
+    #define DEFAULT_KP  36.07  // VB Ender-3_58
+    #define DEFAULT_KI   4.51  // VB Ender-3_58
+    #define DEFAULT_KD  72.13  // VB Ender-3_58
   #endif
 #else
   #define BANG_MAX 255    // Limit hotend current while in bang-bang mode; 255=full current
@@ -776,9 +776,9 @@
   //#define MIN_BED_POWER 0
   //#define PID_BED_DEBUG // Print Bed PID debug data to the serial port.
 
-  #define DEFAULT_BED_KP 70.41  // VB Ender-3_58
-  #define DEFAULT_BED_KI 13.72  // VB Ender-3_58
-  #define DEFAULT_BED_KD 240.81  // VB Ender-3_58
+  #define DEFAULT_BED_KP 125.71  // VB Ender-3_58
+  #define DEFAULT_BED_KI 23.81  // VB Ender-3_58
+  #define DEFAULT_BED_KD 442.52  // VB Ender-3_58
 
   // FIND YOUR OWN: "M303 E-1 C8 S90" to run autotune on the bed at 90 degreesC for 8 cycles.
 #else
@@ -852,7 +852,7 @@
  * *** IT IS HIGHLY RECOMMENDED TO LEAVE THIS OPTION ENABLED! ***
  */
 #define PREVENT_COLD_EXTRUSION
-#define EXTRUDE_MINTEMP 210  // VB Ender-3_58
+#define EXTRUDE_MINTEMP 180  // VB Ender-3_58
 
 /**
  * Prevent a single extrusion longer than EXTRUDE_MAXLENGTH.
