@@ -1,0 +1,25 @@
+Cura: Settings > Printer > Manage Printers > Machine Settings
+Drucker "Creality Ender-3", Stand 30.12.2026
+
+Tab "Printer"
+  X (Width) 220 mm, Y (Depth) 220 mm, Z (Height) 165 mm
+  Build plate shape            Rectangular
+  Origin at center             aus
+  Heated bed                   an
+  Heated build volume          aus
+  G-code flavor                Marlin
+  Print Time Estimation Factor 100 %
+  Printhead: X min -10, Y min -32, X max 32, Y max 34 mm
+  Gantry Height                25 mm
+  Number of Extruders          1
+  Apply Extruder offsets       an
+  Start GCode must be first    aus
+  Start G-code                 start_gcode.txt
+  End G-code                   end_gcode.txt
+
+Tab "Extruder 1"
+  Compatible material diameter 1.75 mm
+  Nozzle offset X / Y          0 / 0 mm
+  Cooling Fan Number           0
+  Extruder Change / Start / End G-code duration  0 s
+  Extruder Prestart / Start / End G-code         leer
